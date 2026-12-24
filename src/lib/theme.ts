@@ -3,29 +3,29 @@
 import { useEffect, useMemo, useState } from "react";
 
 /**
- * Framer Motion দিয়ে রঙ অ্যানিমেট করতে হলে আসল রঙের মান লাগে।
- * এই হুক globals.css এর CSS variable পড়ে রঙ দেয়, তাই রঙ এক জায়গা (globals.css) থেকেই বদলায়।
+ * Framer Motion needs real colour values to animate colours.
+ * This hook reads the CSS variables from globals.css, so colours change in one place.
  */
 const defaults: Record<string, string> = {
-  primary: "15 118 110",
-  "primary-400": "20 184 166",
-  "primary-300": "94 234 212",
-  "primary-200": "127 235 220",
-  info: "35 71 200",
-  violet: "109 40 217",
-  rose: "190 18 60",
-  danger: "225 29 72",
-  ink: "11 31 42",
-  text: "59 79 75",
-  "text-2": "75 95 91",
-  muted: "94 114 110",
+  primary: "43 105 176",
+  "primary-400": "74 134 200",
+  "primary-300": "143 180 223",
+  "primary-200": "191 214 240",
+  info: "28 79 136",
+  violet: "80 54 184",
+  rose: "180 18 60",
+  danger: "200 30 74",
+  ink: "20 33 58",
+  text: "68 81 106",
+  "text-2": "68 81 106",
+  muted: "85 98 122",
   surface: "255 255 255",
-  track: "225 233 231",
-  "track-2": "213 224 221",
-  line: "217 227 224",
-  "line-soft": "227 234 232",
-  "rose-soft": "255 228 234",
-  "ok-bg": "214 243 233",
+  track: "233 237 244",
+  "track-2": "220 226 236",
+  line: "211 218 229",
+  "line-soft": "227 232 240",
+  "rose-soft": "253 228 234",
+  "ok-bg": "220 245 234",
 };
 
 const names = Object.keys(defaults);

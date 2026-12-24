@@ -6,7 +6,7 @@ import { PopLoop, Reveal, ScanLine } from "@/components/ui/motion";
 import { LineArea } from "@/components/dash/DashParts";
 import { useTheme } from "@/lib/theme";
 
-const D = 10; // সম্পূর্ণ চক্র (সেকেন্ড)
+const D = 10; // full cycle (seconds)
 const T = [0, 0.02, 0.18, 0.22, 1];
 
 function Step({ n, i, visual, title, text }: { n: string; i: number; visual: ReactNode; title: string; text: string }) {
@@ -56,17 +56,17 @@ export function Journey() {
   return (
     <section id="journey" className="section">
       <Reveal className="max-w-[720px]">
-        <div className="eyebrow text-primary">একটা বিক্রয়ের যাত্রা</div>
-        <h2 className="h2">স্ক্যান থেকে রিপোর্ট, সবকিছু অটো</h2>
-        <p className="lede">একটা বিক্রয় করলেই বাকি কাজগুলো নিজে নিজে হয়ে যায়। পাঁচটা ধাপ এক নজরে দেখুন।</p>
+        <div className="eyebrow text-primary">The life of a sale</div>
+        <h2 className="h2">From scan to report, all automatic</h2>
+        <p className="lede">Make one sale and the rest happens on its own. Here are the five steps at a glance.</p>
       </Reveal>
 
       <Reveal className="mt-11 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <Step
-          n="১"
+          n="1"
           i={0}
-          title="বারকোড স্ক্যান"
-          text="স্ক্যান করলেই প্রোডাক্ট আর দাম কার্টে বসে যায়।"
+          title="Scan the barcode"
+          text="The product and price go straight into the cart."
           visual={
             <>
               <div className="barcode h-[52px] w-24" />
@@ -75,47 +75,47 @@ export function Journey() {
           }
         />
         <Step
-          n="২"
+          n="2"
           i={1}
-          title="পেমেন্ট নিন"
-          text="একাধিক অ্যাকাউন্টে ভাগ করে পেমেন্ট নেওয়া যায়।"
+          title="Take payment"
+          text="Split a payment across several accounts."
           visual={
             <div className="flex flex-col items-center gap-2.5">
-              <div className="text-h3 font-extrabold tracking-[-.01em]">৳ ৩২,০০০</div>
+              <div className="text-h3 font-extrabold tracking-[-.01em]">৳ 32,000</div>
               <div className="flex gap-1.5">
-                <span className="tag tag-ok">ক্যাশ</span>
-                <span className="tag tag-info">বিকাশ</span>
-                <span className="tag tag-warn">ব্যাংক</span>
+                <span className="tag tag-ok">Cash</span>
+                <span className="tag tag-info">bKash</span>
+                <span className="tag tag-warn">Bank</span>
               </div>
             </div>
           }
         />
         <Step
-          n="৩"
+          n="3"
           i={2}
-          title="ইনভয়েস ও SMS"
-          text="কাস্টমার পায় অটো SMS, এক ক্লিকে WhatsApp।"
+          title="Invoice and SMS"
+          text="The customer gets an automatic SMS, or WhatsApp in one click."
           visual={
             <div className="flex w-full flex-col justify-center gap-2 px-3.5">
               <PopLoop duration={5} className="self-start rounded-lg rounded-bl-[2px] bg-surface px-3 py-1.5 text-xs font-semibold shadow-bubble">
-                পেমেন্ট গৃহীত হয়েছে
+                Payment received
               </PopLoop>
               <PopLoop duration={5} delay={1} className="self-end rounded-lg rounded-br-[2px] bg-whatsapp px-3 py-1.5 text-xs font-bold text-whatsapp-ink">
-                ইনভয়েস PDF পাঠানো হয়েছে
+                Invoice PDF sent
               </PopLoop>
             </div>
           }
         />
         <Step
-          n="৪"
+          n="4"
           i={3}
-          title="ওয়ারেন্টি এন্ট্রি"
-          text="সিরিয়াল/IMEI সহ বিক্রয়ের ইতিহাস জমা থাকে।"
+          title="Warranty entry"
+          text="The sale is saved with its serial/IMEI history."
           visual={
             <div className="flex w-full flex-col items-stretch gap-2 px-3.5">
               <div className="flex flex-wrap items-center justify-between gap-1 rounded-sm bg-surface px-3 py-2 text-xs font-bold">
                 <span className="whitespace-nowrap">IMEI ...4821</span>
-                <span className="tag tag-ok">ওয়ারেন্টি সক্রিয়</span>
+                <span className="tag tag-ok">Warranty active</span>
               </div>
               <div className="h-1.5 overflow-hidden rounded-xs bg-track">
                 <motion.div
@@ -129,10 +129,10 @@ export function Journey() {
           }
         />
         <Step
-          n="৫"
+          n="5"
           i={4}
-          title="রিপোর্টে যোগ"
-          text="বিক্রয়, লাভ ও স্টক সাথে সাথে আপডেট হয়।"
+          title="Added to reports"
+          text="Sales, profit and stock update instantly."
           visual={
             <div className="h-full w-full px-3.5 py-3">
               <LineArea

@@ -11,10 +11,10 @@ export function Sidebar({ groups, search = false }: { groups: NavGroup[]; search
     <div className="w-[210px] shrink-0 border-r border-line-faint bg-surface px-3 py-4">
       <div className="flex items-center gap-2.5 px-2 pb-3.5 text-sub font-extrabold">
         <span className="inline-block h-[26px] w-[26px] rounded-sm bg-primary" />
-        ShopERP
+        StockGhor
       </div>
       {search && (
-        <div className="mb-1.5 rounded-md border border-line-soft px-3 py-2 text-xs text-faint">খুঁজুন…</div>
+        <div className="mb-1.5 rounded-md border border-line-soft px-3 py-2 text-xs text-faint">Search…</div>
       )}
       {groups.map((g) => (
         <div key={g.label}>
@@ -52,7 +52,7 @@ export function Pnl({
     <div className={`pnl ${className}`}>
       <div className="pnh">
         {title}
-        {link && <span className="text-2xs font-semibold text-primary underline">সব দেখুন</span>}
+        {link && <span className="text-2xs font-semibold text-primary underline">View all</span>}
       </div>
       {children}
     </div>
@@ -168,7 +168,7 @@ export function Donut({ className = "" }: { className?: string }) {
     { len: 18, off: -82, color: "stroke-violet-500", d: 0.6 },
   ];
   return (
-    <svg width="104" height="104" viewBox="0 0 90 90" role="img" aria-label="লিড সোর্স ডোনাট চার্ট" className={className}>
+    <svg width="104" height="104" viewBox="0 0 90 90" role="img" aria-label="Lead source donut chart" className={className}>
       {seg.map((s) => (
         <motion.circle
           key={s.color}
@@ -188,7 +188,7 @@ export function Donut({ className = "" }: { className?: string }) {
         />
       ))}
       <text x="45" y="49" textAnchor="middle" fontSize="16" fontWeight="800" className="fill-ink">
-        ৬৭
+        67
       </text>
     </svg>
   );
@@ -197,7 +197,7 @@ export function Donut({ className = "" }: { className?: string }) {
 /* ---------- Ring (EMI progress) ---------- */
 export function Ring({ size = 104, trackClass = "stroke-ok-bg", strokeClass = "stroke-primary" }: { size?: number; trackClass?: string; strokeClass?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 90 90" role="img" aria-label="কিস্তি পরিশোধের অগ্রগতি">
+    <svg width={size} height={size} viewBox="0 0 90 90" role="img" aria-label="Installment payment progress">
       <circle cx="45" cy="45" r="36" fill="none" strokeWidth="10" className={trackClass} />
       <motion.circle
         cx="45"

@@ -29,9 +29,9 @@ export function Features() {
   return (
     <section id="features" className="section">
       <Reveal className="max-w-[680px]">
-        <div className="eyebrow text-primary">হাইলাইট</div>
-        <h2 className="h2">যা যা লাগে, সব হাতের নাগালে</h2>
-        <p className="lede">দোকানের প্রতিদিনের কাজ — বিক্রি, ওয়ারেন্টি, কিস্তি, পেমেন্ট, বার্তা — চোখের সামনে চলতে দেখুন।</p>
+        <div className="eyebrow text-primary">Highlights</div>
+        <h2 className="h2">Everything your shop needs, within reach</h2>
+        <p className="lede">Watch your shop's daily work — sales, warranty, instalments, payments and messages — run right in front of you.</p>
       </Reveal>
 
       <div className="mt-11 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -39,8 +39,8 @@ export function Features() {
         <Card
           delay={0}
           wash="bg-gradient-to-br from-wash-teal to-wash-blue"
-          title="বারকোড স্ক্যান, দ্রুত বিক্রয়"
-          text="স্ক্যান করলেই প্রোডাক্ট বসে যায়। ফুল-স্ক্রিন POS কাউন্টার থেকে রিসিট অটো প্রিন্ট।"
+          title="Scan the barcode, sell faster"
+          text="Scan and the product is added. Receipts print automatically from the full-screen POS counter."
           visual={
             <div className="flex h-full items-center justify-center">
               <div className="relative flex h-[100px] w-[170px] items-center justify-center rounded-md bg-surface shadow-[0_10px_30px_-12px_rgb(var(--primary)/.5)]">
@@ -49,7 +49,7 @@ export function Features() {
               </div>
               <PopLoop duration={4} className="absolute bottom-3.5 right-4 inline-flex items-center gap-2 rounded-sm bg-ink px-3.5 py-[7px] text-sm font-bold text-white">
                 <Check size={14} strokeWidth={3} className="text-primary-300" />
-                স্ক্যান সম্পন্ন
+                Scan complete
               </PopLoop>
             </div>
           }
@@ -59,8 +59,8 @@ export function Features() {
         <Card
           delay={0.08}
           wash="bg-gradient-to-br from-wash-sky to-wash-mint"
-          title="ওয়ারেন্টি ও ৪ ধাপের RMA"
-          text="প্রতিটি সিরিয়াল ও IMEI-এর ইতিহাস, ওয়ারেন্টির বাকি দিন আর কুরিয়ার খরচসহ পূর্ণ হিসাব।"
+          title="Warranty and 4-step RMA"
+          text="History for every serial and IMEI, remaining warranty days and a full record including courier costs."
           visual={
             <div className="flex h-full items-center px-[22px]">
               <div className="relative w-full">
@@ -73,10 +73,10 @@ export function Features() {
                   />
                 </div>
                 <div className="relative flex justify-between">
-                  {["রিসিট", "সাপ্লায়ারে পাঠানো", "ফেরত", "ডেলিভারি"].map((t, i) => (
+                  {["Receive", "Send to supplier", "Return", "Deliver"].map((t, i) => (
                     <div key={t} className="w-1/4 text-center">
                       <Lit duration={8} delay={i * 0.9} times={stepTimes} className="mx-auto flex h-11 w-11 items-center justify-center rounded-lg font-extrabold">
-                        {["১", "২", "৩", "৪"][i]}
+                        {i + 1}
                       </Lit>
                       <div className="mt-2.5 text-sm font-bold leading-[1.35]">{t}</div>
                     </div>
@@ -91,16 +91,16 @@ export function Features() {
         <Card
           delay={0.16}
           wash="bg-gradient-to-br from-wash-green to-wash-sky"
-          title="যেকোনো বিক্রয় এখন কিস্তিতে"
-          text="মাসিক বা সাপ্তাহিক EMI, পূর্ণ সময়সূচি আর কিস্তি পেমেন্টে অটো মানি রিসিপ্ট।"
+          title="Sell anything on instalments"
+          text="Monthly or weekly EMI, a full schedule and an automatic money receipt for every instalment."
           visual={
             <div className="flex h-full items-center justify-center gap-[22px] px-5">
               <Ring />
               <div className="flex flex-col gap-2 text-sm font-bold">
                 {[
-                  ["অক্টোবর · জমা", "bg-primary"],
-                  ["নভেম্বর · জমা", "bg-primary"],
-                  ["ডিসেম্বর · বাকি", "border-[3px] border-amber"],
+                  ["October · Paid", "bg-primary"],
+                  ["November · Paid", "bg-primary"],
+                  ["December · Due", "border-[3px] border-amber"],
                 ].map(([t, c]) => (
                   <div key={t} className="flex items-center gap-2 rounded-sm bg-surface px-3 py-1.5">
                     <span className={`h-4 w-4 rounded-xs ${c}`} />
@@ -116,12 +116,12 @@ export function Features() {
         <Card
           delay={0}
           wash="bg-gradient-to-br from-wash-sky to-wash-mint"
-          title="সব পেমেন্ট এক হিসাবে"
-          text="আলাদা অ্যাকাউন্ট, ব্যালেন্স ট্রান্সফার আর চেক ম্যানেজমেন্ট — সবকিছুর হিসাব এক জায়গায়।"
+          title="All payments in one place"
+          text="Separate accounts, balance transfers and cheque management — all your books in one place."
           visual={
             <div className="flex h-full items-center px-[22px]">
               <div className="grid w-full grid-cols-2 gap-3">
-                {["ক্যাশ", "ব্যাংক", "বিকাশ", "নগদ"].map((t, i) => (
+                {["Cash", "Bank", "bKash", "Nagad"].map((t, i) => (
                   <Lit key={t} duration={8} delay={i * 1.2} times={stepTimes} className="rounded-md p-3.5 text-center font-extrabold">
                     {t}
                   </Lit>
@@ -135,18 +135,18 @@ export function Features() {
         <Card
           delay={0.08}
           wash="bg-gradient-to-br from-wash-green to-wash-mint"
-          title="SMS ও WhatsApp অটোমেশন"
-          text="বিক্রয় ও পেমেন্টে অটো SMS, এক ক্লিকে WhatsApp-এ ইনভয়েস আর বাকির রিমাইন্ডার।"
+          title="SMS and WhatsApp automation"
+          text="Automatic SMS on sales and payments, one-click WhatsApp invoices and reminders for dues."
           visual={
             <div className="flex h-full flex-col justify-center gap-3 px-[22px]">
               <PopLoop delay={0} className="max-w-[88%] self-start rounded-lg rounded-bl-[2px] bg-surface px-4 py-2.5 text-md font-semibold shadow-bubble">
-                ধন্যবাদ! আপনার পেমেন্ট গৃহীত হয়েছে।
+                Thank you! Your payment has been received.
               </PopLoop>
               <PopLoop delay={1.3} className="max-w-[88%] self-end rounded-lg rounded-br-[2px] bg-whatsapp px-4 py-2.5 text-md font-bold text-whatsapp-ink">
-                ইনভয়েস পাঠানো হয়েছে (PDF)
+                Invoice sent (PDF)
               </PopLoop>
               <PopLoop delay={2.6} className="max-w-[88%] self-start rounded-lg rounded-bl-[2px] bg-surface px-4 py-2.5 text-md font-semibold shadow-bubble">
-                বাকির রিমাইন্ডার পাঠানো হয়েছে।
+                Payment reminder sent.
               </PopLoop>
             </div>
           }
@@ -156,8 +156,8 @@ export function Features() {
         <Card
           delay={0.16}
           wash="bg-gradient-to-br from-wash-violet to-wash-mint"
-          title="লাভ-লস এক নজরে"
-          text="নিট লাভ, টপ প্রোডাক্ট, টপ কাস্টমার ও স্টক ভ্যালু — সব রিপোর্ট PDF সেভ ও প্রিন্টসহ।"
+          title="Profit and loss at a glance"
+          text="Net profit, top products, top customers and stock value — every report can be saved as PDF or printed."
           visual={
             <div className="flex h-full items-end gap-3 px-7 py-[26px]">
               {["50%", "72%", "44%", "90%", "62%", "100%"].map((h, i) => (

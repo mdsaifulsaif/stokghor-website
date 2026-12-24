@@ -4,17 +4,17 @@ import { motion } from "framer-motion";
 import { Reveal } from "@/components/ui/motion";
 
 const steps = [
-  { n: "১", box: "bg-primary-soft text-primary", t: "প্রোডাক্ট ও স্টক সাজান", d: "Excel (XLSX) দিয়ে একসাথে অনেক প্রোডাক্ট আপলোড করুন, বারকোড অটো তৈরি হয়ে যাবে।" },
-  { n: "২", box: "bg-info-soft text-info", t: "POS-এ বিক্রি শুরু করুন", d: "স্ক্যান করুন, ইনভয়েস দিন, কাস্টমার পেয়ে যাবে SMS বা WhatsApp-এ।" },
-  { n: "৩", box: "bg-violet-soft text-violet", t: "রিপোর্টে লাভ-লস দেখুন", d: "দৈনিক রিপোর্ট, নিট লাভ ও স্টক ভ্যালু এক নজরে — আর ডাটার ব্যাকআপ সবসময় আপনার হাতে।" },
+  { n: "1", box: "bg-primary-soft text-primary", t: "Set up products and stock", d: "Upload products in bulk from Excel (XLSX). Barcodes are generated automatically." },
+  { n: "2", box: "bg-info-soft text-info", t: "Start selling on the POS", d: "Scan, issue the invoice, and your customer gets it by SMS or WhatsApp." },
+  { n: "3", box: "bg-violet-soft text-violet", t: "See profit and loss in reports", d: "Daily reports, net profit and stock value at a glance — and your data backup is always in your hands." },
 ];
 
 export function How() {
   return (
     <section id="how" className="section">
       <Reveal className="max-w-[680px]">
-        <div className="eyebrow text-violet">কীভাবে চলে</div>
-        <h2 className="h2">তিন ধাপেই চালু</h2>
+        <div className="eyebrow text-violet">How it works</div>
+        <h2 className="h2">Up and running in three steps</h2>
       </Reveal>
       <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
         {steps.map((s, i) => (

@@ -7,7 +7,7 @@ import { useTheme } from "@/lib/theme";
 
 const EASE = [0.2, 0.7, 0.2, 1] as const;
 
-/** স্ক্রলে নিচ থেকে ভেসে ওঠা */
+/** Fades up from below on scroll */
 export function Reveal({
   children,
   className,
@@ -38,7 +38,7 @@ export function Reveal({
   );
 }
 
-/** পেজ লোডে ভেসে ওঠা (হিরো) */
+/** Fades up on page load (hero) */
 export function Rise({
   children,
   className,
@@ -63,7 +63,7 @@ export function Rise({
   );
 }
 
-/** ছোট pop-in (ট্যাব বদলানো, তালিকার আইটেম) */
+/** Small pop-in (tab switches, list items) */
 export function Pop({
   children,
   className,
@@ -88,7 +88,7 @@ export function Pop({
   );
 }
 
-/** সবসময় ভাসতে থাকা চিপ/কার্ড */
+/** Chip/card that floats continuously */
 export function Float({
   children,
   className,
@@ -111,7 +111,7 @@ export function Float({
   );
 }
 
-/** ব্যাকগ্রাউন্ডের নরম গ্লো ব্লব */
+/** Soft background glow blob */
 export function Blob({ className, delay = 0 }: { className?: string; delay?: number }) {
   return (
     <motion.div
@@ -123,7 +123,7 @@ export function Blob({ className, delay = 0 }: { className?: string; delay?: num
   );
 }
 
-/** পালস করা ছোট ডট */
+/** Small pulsing dot */
 export function PingDot() {
   return (
     <span className="relative inline-block h-2.5 w-2.5">
@@ -137,7 +137,7 @@ export function PingDot() {
   );
 }
 
-/** স্ক্রলে ইন-ভিউ হলে ০ থেকে গুনে ওঠা সংখ্যা (বাংলা ডিজিট) */
+/** Number that counts up from 0 when scrolled into view */
 export function CountUp({
   to,
   duration = 1.8,
@@ -181,7 +181,7 @@ type LitProps = {
   colorText?: boolean;
 };
 
-/** একটা সময়ে "জ্বলে ওঠা" রঙ-সাইকেল (ধাপ/ট্যাগ হাইলাইট) */
+/** Colour cycle that "lights up" at a set time (step/tag highlight) */
 export function Lit({
   children,
   className,
@@ -209,7 +209,7 @@ export function Lit({
   );
 }
 
-/** পপ-আপ হয়ে মিলিয়ে যাওয়া (চ্যাট বাবল, ব্যাজ) */
+/** Pops up then fades out (chat bubbles, badges) */
 export function PopLoop({
   children,
   className,
@@ -237,7 +237,7 @@ export function PopLoop({
   );
 }
 
-/** স্ক্যান লাইন (উপর-নিচ) */
+/** Scan line (up and down) */
 export function ScanLine({ className = "" }: { className?: string }) {
   return (
     <motion.div
@@ -250,7 +250,7 @@ export function ScanLine({ className = "" }: { className?: string }) {
   );
 }
 
-/** ধীরে ঘোরা লাইনের বার (লুপ), নিচ থেকে বড় হয় */
+/** Looping bar that grows from the bottom */
 export function LoopBar({
   className,
   delay = 0,
@@ -270,7 +270,7 @@ export function LoopBar({
   );
 }
 
-/** একবার ডান দিকে ভরে ওঠা প্রোগ্রেস বার */
+/** Progress bar that fills to the right once */
 export function GrowBar({
   width,
   className,
@@ -294,7 +294,7 @@ export function GrowBar({
   );
 }
 
-/** শাইন সোয়াইপ (বাটনের ওপর) */
+/** Shine sweep (over buttons) */
 export function Shine() {
   return (
     <motion.span

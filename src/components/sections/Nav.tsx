@@ -7,10 +7,10 @@ import { Cube } from "@/components/ui/icons";
 import { brand } from "@/lib/data";
 
 const links = [
-  { href: "#tour", t: "প্রোডাক্ট ট্যুর" },
-  { href: "#features", t: "ফিচার" },
-  { href: "#modules", t: "মডিউল" },
-  { href: "#pricing", t: "প্রাইসিং" },
+  { href: "#tour", t: "Product tour" },
+  { href: "#features", t: "Features" },
+  { href: "#modules", t: "Modules" },
+  { href: "#pricing", t: "Pricing" },
 ];
 
 export function Nav() {
@@ -45,7 +45,7 @@ export function Nav() {
             variant="dark"
             className="min-h-11 px-[22px]"
           >
-            ফ্রি ডেমো
+            Free demo
           </Btn>
         </div>
 
@@ -58,13 +58,13 @@ export function Nav() {
             variant="dark"
             className="min-h-9 px-3 text-sm font-semibold"
           >
-            ডেমো
+            Demo
           </Btn>
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
             className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line bg-surface text-ink transition-colors hover:bg-surface-tint active:scale-95"
-            aria-label={isOpen ? "মেনু বন্ধ করুন" : "মেনু খুলুন"}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
           >
             {isOpen ? (
@@ -109,7 +109,7 @@ export function Nav() {
                 className="w-full justify-center min-h-11"
                 onClick={() => setIsOpen(false)}
               >
-                ফ্রি ডেমো দেখুন
+                Try the free demo
               </Btn>
             </div>
           </motion.div>

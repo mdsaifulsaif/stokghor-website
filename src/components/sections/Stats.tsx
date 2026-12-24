@@ -32,7 +32,7 @@ function DotsVisual() {
 function InvoiceVisual() {
   return (
     <div className="mt-auto flex flex-wrap gap-1.5">
-      {["বাংলা", "A5", "80mm", "58mm"].map((t, i) => (
+      {["Bangla", "A5", "80mm", "58mm"].map((t, i) => (
         <Lit key={t} duration={6} delay={i} times={times6} className="rounded-xs px-3 py-[5px] text-xs font-bold">
           {t}
         </Lit>
@@ -57,10 +57,10 @@ function PayVisual() {
         transition={{ duration: 3.2, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
       />
       <div className="absolute inset-x-0 top-[26px] flex justify-between text-2xs font-semibold text-muted">
-        <span>ক্যাশ</span>
-        <span>ব্যাংক</span>
-        <span>বিকাশ</span>
-        <span>নগদ</span>
+        <span>Cash</span>
+        <span>Bank</span>
+        <span>bKash</span>
+        <span>Nagad</span>
       </div>
     </div>
   );
@@ -82,10 +82,10 @@ function RmaVisual() {
         ))}
       </div>
       <div className="mt-2 flex justify-between text-2xs font-semibold text-muted">
-        <span>রিসিট</span>
-        <span>সাপ্লায়ার</span>
-        <span>ফেরত</span>
-        <span>ডেলিভারি</span>
+        <span>Receive</span>
+        <span>Supplier</span>
+        <span>Return</span>
+        <span>Deliver</span>
       </div>
     </div>
   );
@@ -96,29 +96,28 @@ const cards: Card[] = [
     color: "rgb(var(--primary))",
     iconBg: "bg-primary-soft text-primary",
     icon: <Grid4 />,
-    tag: "মডিউল",
+    tag: "Modules",
     to: 12,
-    label: "পূর্ণাঙ্গ মডিউল, একটাই লগইনে",
+    label: "Complete modules, one login",
     visual: <DotsVisual />,
   },
   {
     color: "rgb(var(--info))",
     iconBg: "bg-info-soft text-info",
     icon: <Doc />,
-    tag: "ইনভয়েস",
+    tag: "Invoices",
     to: 16,
     unit: "+",
-    label: "ইনভয়েস ডিজাইন — A5, 80mm, 58mm",
+    label: "Invoice designs — A5, 80mm, 58mm",
     visual: <InvoiceVisual />,
   },
   {
     color: "rgb(var(--violet))",
     iconBg: "bg-violet-soft text-violet",
     icon: <Wallet />,
-    tag: "পেমেন্ট",
+    tag: "Payments",
     to: 4,
-    unit: "টি",
-    label: "পেমেন্ট অ্যাকাউন্ট — ক্যাশ, ব্যাংক, বিকাশ ও নগদ",
+    label: "Payment accounts — cash, bank, bKash and Nagad",
     visual: <PayVisual />,
   },
   {
@@ -127,8 +126,8 @@ const cards: Card[] = [
     icon: <Shield />,
     tag: "RMA",
     to: 4,
-    unit: "ধাপ",
-    label: "RMA ওয়ার্কফ্লো, শুরু থেকে ডেলিভারি",
+    unit: "steps",
+    label: "RMA workflow, from intake to delivery",
     visual: <RmaVisual />,
   },
 ];

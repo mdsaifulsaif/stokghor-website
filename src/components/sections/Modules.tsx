@@ -14,9 +14,9 @@ export function Modules() {
   return (
     <section id="modules" className="section">
       <Reveal className="max-w-[700px]">
-        <div className="eyebrow text-info">সব মডিউল</div>
-        <h2 className="h2">১২টি মডিউল, একটাই সফটওয়্যার</h2>
-        <p className="lede">একটা মডিউল বেছে নিন, ভেতরে কী কী আছে দেখুন।</p>
+        <div className="eyebrow text-info">All modules</div>
+        <h2 className="h2">12 modules, one piece of software</h2>
+        <p className="lede">Pick a module to see what's inside.</p>
       </Reveal>
 
       <div className="scrollx mt-[34px] flex gap-2.5 overflow-x-auto px-0.5 pb-3.5 pt-1.5">
@@ -45,7 +45,7 @@ export function Modules() {
             className="flex flex-wrap items-stretch gap-x-11 gap-y-[34px]"
           >
             <div className="min-w-0 flex-[1.4_1_360px]">
-              <Pop className="text-md font-bold text-primary">মডিউল {bn(sel + 1)} / ১২</Pop>
+              <Pop className="text-md font-bold text-primary">Module {bn(sel + 1)} / 12</Pop>
               <Pop delay={0.05}>
                 <h3 className="mt-1.5 text-[clamp(26px,3.4vw,38px)] font-bold leading-[1.35]">{m.title}</h3>
               </Pop>
@@ -71,7 +71,7 @@ export function Modules() {
                 />
                 <div aria-hidden className="absolute -right-5 -top-5 h-[140px] w-[140px] rounded-full border-2 border-white/30" />
                 <div className="text-[clamp(84px,12vw,124px)] font-extrabold leading-[1.05] tracking-[-.03em] opacity-95">{bn(sel + 1)}</div>
-                <div className="text-lg font-semibold opacity-90">এই মডিউলে {bn(m.items.length)}টি মূল সুবিধা</div>
+                <div className="text-lg font-semibold opacity-90">{bn(m.items.length)} key features in this module</div>
               </div>
             </div>
           </motion.div>
