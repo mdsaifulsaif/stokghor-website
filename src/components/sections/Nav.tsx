@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Btn } from "@/components/ui/Btn";
-import { Cube } from "@/components/ui/icons";
 import { brand } from "@/lib/data";
 
 const links = [
@@ -24,11 +23,8 @@ export function Nav() {
         transition={{ duration: 0.6 }}
         className="relative flex items-center justify-between gap-3 rounded-lg border border-line bg-surface/90 px-4 py-2.5 shadow-nav backdrop-blur-md"
       >
-        <a href="#top" className="flex items-center gap-3 text-h3 font-extrabold tracking-[-.02em]">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-gradient-to-br from-primary to-primary-400">
-            <Cube className="text-white" />
-          </span>
-          {brand.name}
+        <a href="#top" aria-label={brand.name} className="flex items-center">
+          <img src="/brand/stockghor-logo.svg" alt={brand.name} className="h-9 w-auto" />
         </a>
 
         {/* Desktop Links */}

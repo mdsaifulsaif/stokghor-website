@@ -10,7 +10,7 @@ export function Sidebar({ groups, search = false }: { groups: NavGroup[]; search
   return (
     <div className="w-[210px] shrink-0 border-r border-line-faint bg-surface px-3 py-4">
       <div className="flex items-center gap-2.5 px-2 pb-3.5 text-sub font-extrabold">
-        <span className="inline-block h-[26px] w-[26px] rounded-sm bg-primary" />
+        <img src="/brand/stockghor-app-icon.svg" alt="" className="h-[26px] w-[26px] rounded-sm" />
         StockGhor
       </div>
       {search && (
