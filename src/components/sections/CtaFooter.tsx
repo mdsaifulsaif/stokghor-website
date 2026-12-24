@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Btn } from "@/components/ui/Btn";
-import { ArrowUp, Cube, Mail, Phone, Video, Chat } from "@/components/ui/icons";
+import { ArrowUp, Mail, Phone, Video, Chat } from "@/components/ui/icons";
 import { Blob, Float, Reveal } from "@/components/ui/motion";
 import { brand } from "@/lib/data";
 
@@ -63,12 +63,7 @@ export function Footer() {
       <div className="relative mx-auto max-w-page px-5 pt-16">
         <div className="flex flex-wrap justify-between gap-x-10 gap-y-11">
           <div className="min-w-0 max-w-[400px] flex-[1.6_1_300px]">
-            <div className="flex items-center gap-3 text-[24px] font-extrabold tracking-[-.02em] text-white">
-              <span className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-md bg-gradient-to-br from-primary to-primary-400">
-                <Cube className="text-white" />
-              </span>
-              {brand.name}
-            </div>
+            <img src="/brand/stockghor-logo-white.svg" alt={brand.name} className="h-10 w-auto" />
             <p className="mt-4 text-lg leading-[1.7]">Sales, stock, warranty, instalments and accounts for mobile and electronics shops — all in one piece of software.</p>
             <div className="mt-[22px] flex gap-2.5">
               <Social label="WhatsApp" href="https://wa.me/8801700000000"><Chat size={19} strokeWidth={2} /></Social>
