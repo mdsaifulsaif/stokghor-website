@@ -182,8 +182,12 @@
     @apply flex items-center gap-2 border-b border-line-faint bg-surface-2 px-4 py-3;
   }
   .dot {
-    @apply h-[11px] w-[11px] rounded-full;
+    @apply h-3 w-3 rounded-full;
   }
+  /* macOS window controls */
+  .dot-close { background: #ff5f57; box-shadow: inset 0 0 0 0.5px #e0443e; }
+  .dot-min { background: #febc2e; box-shadow: inset 0 0 0 0.5px #dea123; }
+  .dot-max { background: #28c840; box-shadow: inset 0 0 0 0.5px #1aab29; }
   .pnl {
     @apply overflow-hidden rounded-md border border-line-soft bg-surface;
   }
