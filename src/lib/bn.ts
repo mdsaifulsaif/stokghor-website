@@ -1,16 +1,14 @@
-const DIGITS = "০১২৩৪৫৬৭৮৯";
+/**
+ * Number helpers. The site is in English now, so `bn()` no longer converts
+ * digits — it just returns the value as a string. Name kept so callers keep working.
+ */
+export const bn = (v: string | number): string => String(v);
 
-/** ইংরেজি ডিজিটকে বাংলা ডিজিটে রূপান্তর */
-export const bn = (v: string | number): string =>
-  String(v).replace(/\d/g, (d) => DIGITS[Number(d)]);
-
-/** লাখ-হাজার কমাসহ বাংলা সংখ্যা, যেমন ১২,৩৪,৫৬৭ */
+/** Number with lakh/thousand grouping in English digits, e.g. 12,34,567 */
 export const money = (x: number): string => {
-  let s: string;
   try {
-    s = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(Math.round(x));
+    return new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(Math.round(x));
   } catch {
-    s = String(Math.round(x));
+    return String(Math.round(x));
   }
-  return bn(s);
 };

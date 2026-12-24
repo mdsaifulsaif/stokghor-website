@@ -5,8 +5,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /**
- * ডেস্কটপ মাপের (width px) লেআউট আঁকে, তারপর স্ক্রিনের প্রস্থ অনুযায়ী ছোট (scale) করে।
- * ফোনে ড্যাশবোর্ড লম্বা না হয়ে এক পেজে ছোট হয়ে দেখায়।
+ * Renders a desktop-size layout (width px), then scales it down to fit the screen width.
+ * On phones the dashboard shrinks to fit instead of becoming a long page.
  */
 export function FitScale({ width = 1080, children }: { width?: number; children: ReactNode }) {
   const wrap = useRef<HTMLDivElement>(null);

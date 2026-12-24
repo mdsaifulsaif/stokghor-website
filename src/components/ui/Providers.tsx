@@ -2,7 +2,7 @@
 
 import { MotionConfig } from "framer-motion";
 
-/** ব্যবহারকারী "reduce motion" চালু রাখলে সব অ্যানিমেশন নিজে থেকেই কমে যায়। */
+/** If the user has "reduce motion" on, all animations are reduced automatically. */
 export function Providers({ children }: { children: React.ReactNode }) {
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }

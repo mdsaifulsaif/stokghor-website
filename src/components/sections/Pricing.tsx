@@ -135,10 +135,10 @@ export function Pricing({ initialPlans }: { initialPlans?: PlanItem[] | null }) 
     <section id="pricing" className="relative mt-[70px] bg-band">
       <div className="mx-auto max-w-page px-5 pb-[100px] pt-[90px]">
         <Reveal className="mx-auto max-w-[700px] text-center">
-          <div className="eyebrow text-primary">প্রাইসিং</div>
-          <h2 className="h2">আপনার ব্যবসার মাপে প্ল্যান</h2>
+          <div className="eyebrow text-primary">Pricing</div>
+          <h2 className="h2">Plans that fit your business</h2>
           <p className="lede">
-            মাত্র ৳{bn(minPrice)} থেকে শুরু। ব্যবসা বড় হলে যেকোনো সময় আপগ্রেড করুন।
+            Starting at just ৳{bn(minPrice)}. Upgrade any time as your business grows.
           </p>
         </Reveal>
 
@@ -152,9 +152,9 @@ export function Pricing({ initialPlans }: { initialPlans?: PlanItem[] | null }) 
 
         {plans.length === 0 && status === "error" && (
           <div className="mx-auto mt-[60px] max-w-[520px] rounded-2xl border border-black/5 bg-white p-8 text-center">
-            <p className="text-lg font-bold">প্ল্যানগুলো এই মুহূর্তে লোড করা যাচ্ছে না</p>
+            <p className="text-lg font-bold">We can't load the plans right now</p>
             <p className="mt-2 text-base opacity-70">
-              ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন, অথবা সরাসরি ফ্রি ডেমো বুক করুন।
+              Check your internet connection and try again, or book a free demo directly.
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-3">
               <button
@@ -165,10 +165,10 @@ export function Pricing({ initialPlans }: { initialPlans?: PlanItem[] | null }) 
                 }}
                 className="rounded-lg bg-ink px-5 py-2.5 text-base font-bold text-white"
               >
-                আবার চেষ্টা করুন
+                Try again
               </button>
               <Btn href="#cta" className="min-h-[44px] px-5 text-base">
-                ফ্রি ডেমো
+                Free demo
               </Btn>
             </div>
           </div>
@@ -188,7 +188,7 @@ export function Pricing({ initialPlans }: { initialPlans?: PlanItem[] | null }) 
                   className="relative h-full md:order-first lg:order-none"
                 >
                   <span className="absolute left-1/2 top-[-15px] z-10 -translate-x-1/2 whitespace-nowrap rounded-sm bg-gradient-to-br from-primary to-primary-400 px-4 py-1.5 text-sm font-bold text-white shadow-btn-glow">
-                    সবচেয়ে জনপ্রিয়
+                    Most popular
                   </span>
                   <div className="relative h-full rounded-2xl p-0.5">
                     <div className="absolute inset-0 overflow-hidden rounded-2xl">
@@ -218,15 +218,15 @@ export function Pricing({ initialPlans }: { initialPlans?: PlanItem[] | null }) 
                         <span className="text-price font-extrabold leading-[1.1] tracking-[-.03em]">
                           {bn(p.price)}
                         </span>
-                        <span className="text-lg font-semibold text-on-dark-3">/মাস</span>
+                        <span className="text-lg font-semibold text-on-dark-3">/month</span>
                       </div>
                       <Btn href="#cta" variant="teal" shine className="relative min-h-[52px] text-body">
-                        {p.name} শুরু করুন
+                        Get {p.name}
                       </Btn>
                       <div className="relative h-px bg-white/[.14]" />
                       <div className="relative flex flex-col gap-[13px]">
                         <div className="text-md font-bold text-primary-200">
-                          বেসিকের সবকিছু, সাথে:
+                          Everything in Basic, plus:
                         </div>
                         <Features
                           items={p.features || []}
@@ -259,19 +259,19 @@ export function Pricing({ initialPlans }: { initialPlans?: PlanItem[] | null }) 
                     </div>
                     <div className="flex flex-col gap-0.5">
                       <span className="text-big font-extrabold leading-[1.3] tracking-[-.02em]">
-                        কাস্টম
+                        Custom
                       </span>
                       <span className="text-lg font-semibold text-muted">
-                        আপনার চাহিদা অনুযায়ী দাম
+                        Priced for your needs
                       </span>
                     </div>
                     <Btn href="#cta" variant="dark" className="min-h-[52px] text-body">
-                      যোগাযোগ করুন
+                      Contact us
                     </Btn>
                     <div className="h-px bg-line-soft" />
                     <div className="flex flex-col gap-[13px]">
                       <div className="text-md font-bold text-violet">
-                        স্ট্যান্ডার্ডের সবকিছু, সাথে:
+                        Everything in Standard, plus:
                       </div>
                       <Features
                         items={p.features || []}
@@ -301,10 +301,10 @@ export function Pricing({ initialPlans }: { initialPlans?: PlanItem[] | null }) 
                     <span className="text-price font-extrabold leading-[1.1] tracking-[-.03em]">
                       {bn(p.price)}
                     </span>
-                    <span className="text-lg font-semibold text-muted">/মাস থেকে</span>
+                    <span className="text-lg font-semibold text-muted">/month</span>
                   </div>
                   <Btn href="#cta" variant="outline" className="min-h-[52px] text-body">
-                    {p.name} শুরু করুন
+                    Get {p.name}
                   </Btn>
                   <div className="h-px bg-line-soft" />
                   <div className="flex flex-col gap-[13px]">

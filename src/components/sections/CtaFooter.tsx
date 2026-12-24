@@ -23,13 +23,13 @@ export function Cta() {
           <Blob className="-left-[100px] -top-[140px] h-[420px] w-[420px] bg-[radial-gradient(circle,rgb(var(--primary-400)/.6),transparent_70%)]" />
           <Blob delay={6} className="-bottom-40 -right-20 h-[460px] w-[460px] bg-[radial-gradient(circle,rgb(var(--info-500)/.55),transparent_70%)]" />
           <div className="relative">
-            <h2 className="mx-auto max-w-[760px] text-cta font-bold">আপনার ব্যবসাকে গুছিয়ে নেওয়ার সময় এখনই</h2>
-            <p className="mx-auto mt-[18px] max-w-[600px] text-lead text-on-dark-2">ফ্রি ডেমোতে নিজের দোকানের মতো করে সবকিছু দেখে নিন। কোনো বাধ্যবাধকতা নেই।</p>
+            <h2 className="mx-auto max-w-[760px] text-cta font-bold">Now is the time to get your business organised</h2>
+            <p className="mx-auto mt-[18px] max-w-[600px] text-lead text-on-dark-2">See everything set up like your own shop in a free demo. No commitment.</p>
             <div className="mt-[34px] flex flex-wrap justify-center gap-3.5">
-              <Btn href="https://stock-ghor.vercel.app" target="_blank" rel="noopener noreferrer" variant="white" shine className="min-h-14 px-8 text-sub font-extrabold">ফ্রি ডেমো বুক করুন</Btn>
-              <Btn href="https://wa.me/8801700000000" target="_blank" rel="noopener noreferrer" variant="whatsapp" className="min-h-14 px-[30px] text-sub font-extrabold">WhatsApp-এ কথা বলুন</Btn>
+              <Btn href="https://stock-ghor.vercel.app" target="_blank" rel="noopener noreferrer" variant="white" shine className="min-h-14 px-8 text-sub font-extrabold">Book a free demo</Btn>
+              <Btn href="https://wa.me/8801700000000" target="_blank" rel="noopener noreferrer" variant="whatsapp" className="min-h-14 px-[30px] text-sub font-extrabold">Chat on WhatsApp</Btn>
             </div>
-            <div className="mt-[22px] text-lg text-on-dark-2">কল করুন: {brand.phone}</div>
+            <div className="mt-[22px] text-lg text-on-dark-2">Call us: {brand.phone}</div>
           </div>
         </div>
       </Reveal>
@@ -69,48 +69,48 @@ export function Footer() {
               </span>
               {brand.name}
             </div>
-            <p className="mt-4 text-lg leading-[1.7]">মোবাইল ও ইলেকট্রনিক্স দোকানের বিক্রয়, স্টক, ওয়ারেন্টি, কিস্তি আর হিসাবের সবকিছু একটাই সফটওয়্যারে।</p>
+            <p className="mt-4 text-lg leading-[1.7]">Sales, stock, warranty, instalments and accounts for mobile and electronics shops — all in one piece of software.</p>
             <div className="mt-[22px] flex gap-2.5">
               <Social label="WhatsApp" href="https://wa.me/8801700000000"><Chat size={19} strokeWidth={2} /></Social>
-              <Social label="ফোন" href={`tel:${brand.phone}`}><Phone /></Social>
-              <Social label="ইমেইল" href={`mailto:${brand.email}`}><Mail /></Social>
-              <Social label="ভিডিও"><Video /></Social>
+              <Social label="Phone" href={`tel:${brand.phone}`}><Phone /></Social>
+              <Social label="Email" href={`mailto:${brand.email}`}><Mail /></Social>
+              <Social label="Video"><Video /></Social>
             </div>
           </div>
 
           <div className="min-w-0 flex-[1_1_150px]">
-            <div className="mb-3 text-lg font-bold text-white">প্রোডাক্ট</div>
-            {["POS বিক্রয়", "প্রোডাক্ট ও স্টক", "ওয়ারেন্টি ও RMA", "EMI কিস্তি", "রিপোর্ট"].map((t) => (
+            <div className="mb-3 text-lg font-bold text-white">Product</div>
+            {["POS sales", "Products and stock", "Warranty and RMA", "EMI instalments", "Reports"].map((t) => (
               <a key={t} href="#tour" className={colLink}>{t}</a>
             ))}
           </div>
 
           <div className="min-w-0 flex-[1_1_150px]">
-            <div className="mb-3 text-lg font-bold text-white">রিসোর্স</div>
-            <a href="#features" className={colLink}>ফিচার</a>
-            <a href="#modules" className={colLink}>সব মডিউল</a>
-            <a href="#pricing" className={colLink}>প্রাইসিং</a>
-            <a href="#how" className={colLink}>কীভাবে চলে</a>
-            <a href="#" className={colLink}>ইউজার ম্যানুয়াল</a>
+            <div className="mb-3 text-lg font-bold text-white">Resources</div>
+            <a href="#features" className={colLink}>Features</a>
+            <a href="#modules" className={colLink}>All modules</a>
+            <a href="#pricing" className={colLink}>Pricing</a>
+            <a href="#how" className={colLink}>How it works</a>
+            <a href="#" className={colLink}>User manual</a>
           </div>
 
           <div className="min-w-0 flex-[1.2_1_200px]">
-            <div className="mb-3 text-lg font-bold text-white">যোগাযোগ</div>
-            <div className="py-[5px] text-base">ফোন: {brand.phone}</div>
-            <div className="py-[5px] text-base">ইমেইল: {brand.email}</div>
-            <div className="py-[5px] text-base">ঠিকানা: {brand.address}</div>
-            <Btn href="https://stock-ghor.vercel.app" target="_blank" rel="noopener noreferrer" variant="teal" shine className="mt-3.5 min-h-[46px] px-[22px] text-base">ফ্রি ডেমো নিন</Btn>
+            <div className="mb-3 text-lg font-bold text-white">Contact</div>
+            <div className="py-[5px] text-base">Phone: {brand.phone}</div>
+            <div className="py-[5px] text-base">Email: {brand.email}</div>
+            <div className="py-[5px] text-base">Address: {brand.address}</div>
+            <Btn href="https://stock-ghor.vercel.app" target="_blank" rel="noopener noreferrer" variant="teal" shine className="mt-3.5 min-h-[46px] px-[22px] text-base">Get a free demo</Btn>
           </div>
         </div>
 
         <div className="mt-[54px] flex flex-wrap items-center justify-between gap-3.5 border-t border-white/[.12] py-[22px] text-md">
-          <span>© ২০২৬ {brand.name}। সর্বস্বত্ব সংরক্ষিত।</span>
+          <span>© 2026 {brand.name}. All rights reserved.</span>
           <span className="flex gap-[22px]">
-            <a href="#" className="transition hover:text-white">প্রাইভেসি পলিসি</a>
-            <a href="#" className="transition hover:text-white">শর্তাবলী</a>
+            <a href="#" className="transition hover:text-white">Privacy policy</a>
+            <a href="#" className="transition hover:text-white">Terms</a>
           </span>
           <a href="#top" className="inline-flex items-center gap-2 font-semibold text-white">
-            উপরে যান
+            Back to top
             <Float amount={4} className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-sm border border-white/25">
               <ArrowUp />
             </Float>

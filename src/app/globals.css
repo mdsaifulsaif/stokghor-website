@@ -4,83 +4,83 @@
 
 /* ==========================================================================
    GLOBAL DESIGN TOKENS
-   রঙ, ফন্ট-সাইজ, রেডিয়াস — সব এখান থেকে নিয়ন্ত্রণ হয়।
-   রঙগুলো "R G B" চ্যানেল আকারে, যাতে Tailwind-এর opacity (bg-primary/20) কাজ করে।
+   Colours, font sizes and radii are all controlled here.
+   Colours are "R G B" channels so Tailwind opacity (bg-primary/20) works.
    ========================================================================== */
 :root {
-  /* Brand / primary */
-  --primary: 15 118 110;        /* #0F766E */
-  --primary-600: 17 94 89;
-  --primary-400: 20 184 166;
-  --primary-300: 94 234 212;
-  --primary-200: 127 235 220;
-  --primary-soft: 227 247 243;
+  /* Brand / primary — same palette as the StockGhor app (#2B69B0) */
+  --primary: 43 105 176;
+  --primary-600: 35 87 143;
+  --primary-400: 74 134 200;
+  --primary-300: 143 180 223;
+  --primary-200: 191 214 240;
+  --primary-soft: 226 237 249;
 
   /* Accents */
-  --info: 35 71 200;
-  --info-500: 59 99 240;
-  --info-soft: 230 237 255;
-  --violet: 109 40 217;
-  --violet-500: 124 58 237;
-  --violet-soft: 239 232 255;
-  --rose: 190 18 60;
-  --rose-soft: 255 228 234;
-  --danger: 225 29 72;
-  --bar-red: 248 113 113;
-  --chart-teal: 15 157 138;
-  --navy: 30 58 138;
+  --info: 28 79 136;
+  --info-500: 59 120 191;
+  --info-soft: 226 237 249;
+  --violet: 80 54 184;
+  --violet-500: 109 82 220;
+  --violet-soft: 236 232 253;
+  --rose: 180 18 60;
+  --rose-soft: 253 228 234;
+  --danger: 200 30 74;
+  --bar-red: 240 120 140;
+  --chart-teal: 0 184 148;
+  --navy: 15 36 64;
   --whatsapp: 37 211 102;
   --whatsapp-ink: 5 59 27;
 
   /* Ink & text */
-  --ink: 11 31 42;
-  --ink-deep: 7 22 30;
-  --ink-line: 27 51 64;
-  --text: 59 79 75;
-  --text-2: 75 95 91;
-  --muted: 94 114 110;
-  --faint: 107 127 123;
+  --ink: 20 33 58;
+  --ink-deep: 15 36 64;
+  --ink-line: 36 64 95;
+  --text: 68 81 106;
+  --text-2: 68 81 106;
+  --muted: 85 98 122;
+  --faint: 107 120 143;
 
   /* Surfaces & lines */
-  --bg: 244 247 246;
+  --bg: 243 245 249;
   --surface: 255 255 255;
-  --surface-2: 249 251 250;
-  --surface-3: 244 248 247;
-  --band: 233 240 238;
-  --line: 217 227 224;
-  --line-strong: 201 214 211;
-  --line-soft: 227 234 232;
-  --line-faint: 237 243 241;
-  --track: 225 233 231;
-  --track-2: 213 224 221;
+  --surface-2: 248 250 253;
+  --surface-3: 243 245 249;
+  --band: 233 238 246;
+  --line: 211 218 229;
+  --line-strong: 195 204 218;
+  --line-soft: 227 232 240;
+  --line-faint: 236 240 246;
+  --track: 233 237 244;
+  --track-2: 220 226 236;
 
   /* Status */
-  --ok-bg: 214 243 233;
-  --ok-fg: 10 107 75;
-  --ok: 4 120 87;
-  --warn-bg: 255 240 194;
-  --warn-fg: 122 82 0;
-  --amber: 217 119 6;
-  --bad-bg: 255 224 229;
-  --bad-fg: 168 16 44;
-  --tag-info-bg: 224 233 255;
-  --tag-info-fg: 30 64 175;
+  --ok-bg: 220 245 234;
+  --ok-fg: 7 94 64;
+  --ok: 0 163 108;
+  --warn-bg: 253 240 210;
+  --warn-fg: 122 74 0;
+  --amber: 217 130 0;
+  --bad-bg: 253 228 234;
+  --bad-fg: 180 18 60;
+  --tag-info-bg: 226 237 249;
+  --tag-info-fg: 28 79 136;
 
   /* On dark */
-  --on-dark: 183 200 196;
-  --on-dark-2: 197 212 208;
-  --on-dark-3: 159 180 175;
+  --on-dark: 214 224 238;
+  --on-dark-2: 214 224 238;
+  --on-dark-3: 169 187 210;
 
   /* Card visual washes */
-  --wash-teal: 227 247 243;
-  --wash-blue: 230 238 255;
-  --wash-green: 236 253 245;
-  --wash-violet: 243 240 255;
-  --wash-sky: 239 246 255;
-  --wash-mint: 231 247 244;
+  --wash-teal: 226 237 249;
+  --wash-blue: 230 238 250;
+  --wash-green: 220 245 234;
+  --wash-violet: 236 232 253;
+  --wash-sky: 239 245 252;
+  --wash-mint: 228 246 240;
 
   /* Typography */
-  --font-sans: "Inter", "Hind Siliguri", system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Bengali", system-ui, sans-serif;
   --fs-2xs: 11px;
   --fs-xs: 12px;
   --fs-sm: 13px;
