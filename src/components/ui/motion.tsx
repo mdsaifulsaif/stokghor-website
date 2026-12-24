@@ -100,14 +100,14 @@ export function Float({
   delay?: number;
   amount?: number;
 }) {
+  // Pure CSS (compositor) animation: no per-frame JS, no sub-pixel text snapping → no shake.
   return (
-    <motion.div
-      className={className}
-      animate={{ y: [0, -amount, 0] }}
-      transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay }}
+    <div
+      className={`float-y ${className ?? ""}`}
+      style={{ ["--float" as string]: `${-amount}px`, animationDelay: `${delay}s` }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -116,7 +116,7 @@ export function Blob({ className, delay = 0 }: { className?: string; delay?: num
   return (
     <motion.div
       aria-hidden
-      className={`pointer-events-none absolute rounded-full ${className ?? ""}`}
+      className={`pointer-events-none absolute rounded-full will-change-transform ${className ?? ""}`}
       animate={{ x: [0, 50, 0], y: [0, -34, 0], scale: [1, 1.18, 1] }}
       transition={{ duration: 14, repeat: Infinity, ease: "easeInOut", delay: -delay }}
     />
