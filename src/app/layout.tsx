@@ -1,11 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { Providers } from "@/components/ui/Providers";
 
 export const metadata: Metadata = {
-  title: "StockGhor — Complete ERP for mobile and electronics shops",
-  description:
-    "Barcode POS, IMEI and warranty, EMI instalments, service, accounts and reports — your whole shop in one dashboard.",
+  title: "StockGhor: inventory, POS and accounts for retail shops",
+  description: "Sales, stock, warranty, instalments and accounts for retail shops, in one simple system.",
 };
 
 export const viewport: Viewport = {
@@ -20,13 +18,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap"
           rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@500;700&display=swap"
         />
       </head>
-      <body>
-        <Providers>{children}</Providers>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

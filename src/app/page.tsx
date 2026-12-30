@@ -1,58 +1,29 @@
-import { Nav } from "@/components/sections/Nav";
-import { Hero } from "@/components/sections/Hero";
-import { Marquee } from "@/components/sections/Marquee";
-import { Stats } from "@/components/sections/Stats";
-import { Tour } from "@/components/sections/Tour";
-import { Features } from "@/components/sections/Features";
-import { Modules } from "@/components/sections/Modules";
-import { Journey } from "@/components/sections/Journey";
-import { MobileApp } from "@/components/sections/MobileApp";
-import { Calculator } from "@/components/sections/Calculator";
-import { How } from "@/components/sections/How";
-import { Pricing, PlanItem } from "@/components/sections/Pricing";
-import { Cta, Footer } from "@/components/sections/CtaFooter";
+import { Landing } from "@/components/landing/Landing";
+import type { PlanPrices } from "@/components/landing/Plans";
 import { API_BASE_URL } from "@/lib/config";
 
-// ⚡ Next.js ISR: Revalidate static cache every 60 seconds
+// Next.js ISR: plan prices from the admin panel are refreshed every 60 seconds
 export const revalidate = 60;
 
-async function getPricingPlans(): Promise<PlanItem[] | null> {
+/** Basic and Standard prices from the admin panel; the page falls back to the design's prices. */
+async function getPlanPrices(): Promise<PlanPrices> {
   try {
-    const res = await fetch(`${API_BASE_URL}/public/plans`, {
-      next: { revalidate: 60 },
-    });
-    if (!res.ok) return null;
+    const res = await fetch(`${API_BASE_URL}/public/plans`, { next: { revalidate: 60 } });
+    if (!res.ok) return {};
     const json = await res.json();
-    if (json.success && Array.isArray(json.data) && json.data.length > 0) {
-      return json.data;
-    }
+    const list: { code?: string; price?: number | string }[] = Array.isArray(json?.data) ? json.data : [];
+    const priceOf = (code: string) => {
+      const n = Number(list.find((p) => p.code === code)?.price);
+      return Number.isFinite(n) && n > 0 ? n : undefined;
+    };
+    return { basic: priceOf("basic"), standard: priceOf("standard") };
   } catch (err) {
-    console.warn("ISR pricing fetch fallback:", err);
+    console.warn("Plan prices fallback:", err);
+    return {};
   }
-  return null;
 }
 
 export default async function Page() {
-  const plans = await getPricingPlans();
-
-  return (
-    <>
-      <Nav />
-      <main className="relative w-full overflow-x-clip">
-        <Hero />
-        <Marquee />
-        <Stats />
-        <Tour />
-        <Features />
-        <Modules />
-        <Journey />
-        <MobileApp />
-        <Calculator />
-        <How />
-        <Pricing initialPlans={plans} />
-        <Cta />
-        <Footer />
-      </main>
-    </>
-  );
+  const prices = await getPlanPrices();
+  return <Landing prices={prices} />;
 }
