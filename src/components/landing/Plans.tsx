@@ -32,7 +32,7 @@ const per = (color: string) => ({ fontSize: "17px", fontWeight: "400", letterSpa
 export function Plans({ prices }: { prices: PlanPrices }) {
   return (
     <div className="plans">
-      <div>
+      <div className="rv">
         <h3 style={h3}>Basic</h3>
         <p className="pd" style={{ marginTop: "8px", color: "#4d5b70" }}>Everyday sales and stock tools for small and new shops.</p>
         <div style={price}>
@@ -42,7 +42,7 @@ export function Plans({ prices }: { prices: PlanPrices }) {
         <a className="btn" href="#demo" style={{ marginTop: "22px", border: "1px solid #14233a", color: "#14233a" }}>Get Basic</a>
         <Items items={BASIC} />
       </div>
-      <div style={{ background: "#14233a", borderColor: "#14233a", color: "#fff" }}>
+      <div className="rv d1" style={{ background: "#14233a", borderColor: "#14233a", color: "#fff" }}>
         <h3 style={h3}>
           Standard
           <span style={{ padding: "2px 10px", borderRadius: "6px", background: "#f4b942", color: "#14233a", fontSize: "14px", fontWeight: "600", lineHeight: "24px" }}>Most popular</span>
@@ -55,7 +55,7 @@ export function Plans({ prices }: { prices: PlanPrices }) {
         <a className="btn" href="#demo" style={{ marginTop: "22px", background: "#2f6fbd", color: "#fff" }}>Get Standard</a>
         <Items items={STANDARD} dark />
       </div>
-      <div>
+      <div className="rv d2">
         <h3 style={h3}>Custom</h3>
         <p className="pd" style={{ marginTop: "8px", color: "#4d5b70" }}>Set up your way, for larger businesses with their own needs.</p>
         <div style={price}>

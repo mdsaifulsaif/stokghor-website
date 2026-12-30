@@ -54,7 +54,7 @@ export function VariantCard() {
   };
 
   return (
-    <article className="vr" style={{ background: "#f1f5fa", color: "#14233a" }}>
+    <article className="vr rv" style={{ background: "#f1f5fa", color: "#14233a" }}>
       <div style={{ alignSelf: "center" }}>
         <h3>Every size and colour, counted</h3>
         <p style={{ maxWidth: "340px" }}>T-shirts, pants, shoes and more. Each variant keeps its own stock, price and barcode.</p>

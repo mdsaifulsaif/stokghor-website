@@ -24,7 +24,7 @@ export function ModulePicker() {
   const [name, items] = MODULES[active];
 
   return (
-    <div className="mod">
+    <div className="mod rv">
       <div className="mlist" role="group" aria-label="Choose a module">
         {MODULES.map(([title], i) => {
           const on = i === active;
