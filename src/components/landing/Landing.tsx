@@ -6,17 +6,20 @@ import { APP_URL } from "@/lib/config";
 import { ModulePicker } from "./ModulePicker";
 import { Plans, type PlanPrices } from "./Plans";
 import { Reveal } from "./Reveal";
+import { StickyNav } from "./StickyNav";
 import { VariantCard } from "./VariantCard";
 
 export function Landing({ prices }: { prices: PlanPrices }) {
   return (
     <div className="ld" id="top">
-    <div style={{ background: "linear-gradient(#2a62a5 0, #2a62a5 calc(100% - clamp(90px, 16vw, 230px)), #fff calc(100% - clamp(90px, 16vw, 230px)))" }}>
+    <div className="nav-bar">
     <header className="w" style={{ display: "flex", alignItems: "center", gap: "30px", minHeight: "80px" }}>
     <a href="#top" style={{ display: "flex", alignItems: "center", gap: "10px", marginRight: "auto", color: "#fff", fontSize: "21px", fontWeight: "700" }}><svg aria-hidden="true" width="27" height="28" viewBox="0 0 203 210" fill="#fff"><path d="M100 0L0 67V150H162V175H0V210H203V115H40V89H203V67Z"></path></svg>StockGhor</a>
     <nav className="links" aria-label="Main" style={{ display: "flex", gap: "30px", fontWeight: "500" }}><a href="#features" style={{ color: "#fff" }}>Features</a><a href="#modules" style={{ color: "#fff" }}>Modules</a><a href="#pricing" style={{ color: "#fff" }}>Pricing</a></nav>
     <a className="nav-demo" href={APP_URL} target="_blank" rel="noopener noreferrer">Demo</a>
     </header>
+    </div>
+    <div style={{ background: "linear-gradient(#2a62a5 0, #2a62a5 calc(100% - clamp(90px, 16vw, 230px)), #fff calc(100% - clamp(90px, 16vw, 230px)))" }}>
     <section className="w" style={{ paddingTop: "clamp(36px, 5vw, 68px)", textAlign: "center", color: "#fff" }}>
     <h1 className="hin" style={{ fontSize: "clamp(40px, 6.2vw, 76px)", lineHeight: "1.04", fontWeight: "700", letterSpacing: "-.04em" }}>Your whole shop,<br />on one dashboard</h1>
     <p className="hin d1" style={{ maxWidth: "560px", margin: "20px auto 0", fontSize: "clamp(18px, 1.6vw, 21px)", color: "#e8f1fb" }}>Sales, stock, warranty, instalments and accounts for retail shops, in one simple system.</p>
@@ -69,6 +72,7 @@ export function Landing({ prices }: { prices: PlanPrices }) {
     </div>
     </footer>
     <Reveal />
+    <StickyNav />
     </div>
   );
 }
