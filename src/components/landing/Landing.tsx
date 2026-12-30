@@ -4,12 +4,12 @@
  */
 import { APP_URL } from "@/lib/config";
 import { ModulePicker } from "./ModulePicker";
-import { Plans, type PlanPrices } from "./Plans";
+import { Plans, type PlanItem } from "./Plans";
 import { Reveal } from "./Reveal";
 import { StickyNav } from "./StickyNav";
 import { VariantCard } from "./VariantCard";
 
-export function Landing({ prices }: { prices: PlanPrices }) {
+export function Landing({ plans }: { plans: PlanItem[] }) {
   return (
     <div className="ld" id="top">
     <div className="nav-bar">
@@ -59,7 +59,7 @@ export function Landing({ prices }: { prices: PlanPrices }) {
 
     <section className="w" id="pricing" style={{ paddingTop: "clamp(64px, 8vw, 112px)", paddingBottom: "clamp(64px, 8vw, 112px)" }}>
     <h2 className="rv" style={{ marginBottom: "clamp(28px, 3.500vw, 44px)" }}>Start small, upgrade any time</h2>
-    <Plans prices={prices} />
+    <Plans plans={plans} />
     </section>
     </main>
 
