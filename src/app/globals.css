@@ -30,8 +30,8 @@ html{scroll-behavior:smooth}
 .ld .nav-demo{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border-radius:10px;background:#f4b942;color:#14233a;font-weight:600;box-shadow:0 6px 16px -6px rgba(10,26,50,.35);transition:transform .2s ease,box-shadow .2s ease}
 .ld .nav-demo:hover{text-decoration:none;transform:translateY(-1px);box-shadow:0 10px 22px -8px rgba(10,26,50,.45)}
 
-/* Hero dashboard: softer, layered shadow */
-.ld .app{box-shadow:0 0 0 1px rgba(20,35,58,.06),0 2px 6px rgba(10,26,50,.08),0 18px 36px -10px rgba(10,26,50,.22),0 50px 100px -24px rgba(10,26,50,.42)}
+/* Hero dashboard: lower part fades softly into the white page (as in the banner mockup) */
+.ld .hero{-webkit-mask-image:linear-gradient(to bottom,#000 44%,rgba(0,0,0,.55) 64%,transparent 90%);mask-image:linear-gradient(to bottom,#000 44%,rgba(0,0,0,.55) 64%,transparent 90%)}
 
 /* Small hover lift on cards and buttons */
 .ld .fv{transition:transform .3s ease,box-shadow .3s ease}
