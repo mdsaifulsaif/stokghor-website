@@ -18,24 +18,40 @@ const PRODUCTS: Record<"shirt" | "pant", { title: string; price: string; sizes: 
     ],
   },
   pant: {
-    title: "Formal Pant",
+    title: "Cotton Pant",
     price: "৳1,250",
     sizes: ["30", "32", "34", "36"],
     colours: [
-      ["Navy", "#24406b", [5, 9, 8, 4]],
-      ["Khaki", "#c2a878", [3, 7, 6, 0]],
-      ["Grey", "#7c8794", [6, 8, 2, 3]],
-      ["Black", "#2f3540", [10, 14, 11, 5]],
+      ["Khaki", "#96825c", [3, 7, 6, 0]],
+      ["Black", "#17181a", [10, 14, 11, 5]],
+      ["Navy", "#2c4066", [5, 9, 8, 4]],
+      ["Grey", "#7a828d", [6, 8, 2, 3]],
     ],
   },
 };
 
-const PHOTOS = [
-  ["/landing/tshirt-yellow.jpg", "Yellow cotton T-shirt with a sailing boat print, on a wooden hanger"],
-  ["/landing/tshirt-blue.jpg", "Blue cotton T-shirt with a sailing boat print, on a wooden hanger"],
-  ["/landing/tshirt-coral.jpg", "Coral cotton T-shirt with a sailing boat print, on a wooden hanger"],
-  ["/landing/tshirt-white.jpg", "White cotton T-shirt with a sailing boat print, on a wooden hanger"],
-];
+/* one photo per colour, in the same order as the colours above */
+const PHOTOS: Record<"shirt" | "pant", [src: string, alt: string][]> = {
+  shirt: [
+    ["/landing/tshirt-yellow.jpg", "Yellow cotton T-shirt with a sailing boat print, on a wooden hanger"],
+    ["/landing/tshirt-blue.jpg", "Blue cotton T-shirt with a sailing boat print, on a wooden hanger"],
+    ["/landing/tshirt-coral.jpg", "Coral cotton T-shirt with a sailing boat print, on a wooden hanger"],
+    ["/landing/tshirt-white.jpg", "White cotton T-shirt with a sailing boat print, on a wooden hanger"],
+  ],
+  pant: [
+    ["/landing/cotton-pant-khaki.jpg", "Khaki pant with back pockets, on a wooden hanger"],
+    ["/landing/cotton-pant-black.jpg", "Black pant with back pockets, on a wooden hanger"],
+    ["/landing/cotton-pant-navy.jpg", "Navy pant with back pockets, on a wooden hanger"],
+    ["/landing/cotton-pant-grey.jpg", "Grey pant with back pockets, on a wooden hanger"],
+  ],
+};
+
+const statusText = (colour: string, size: string, left: number) =>
+  `${colour}, ${size}${left ? `: ${left} in stock` : " is out of stock"}`;
+/** Longest status line of any variant: holds the space, so the card keeps one height. */
+const LONGEST_STATUS = Object.values(PRODUCTS)
+  .flatMap((p) => p.colours.flatMap(([name, , stock]) => stock.map((left, i) => statusText(name, p.sizes[i], left))))
+  .reduce((a, b) => (b.length > a.length ? b : a));
 
 export function VariantCard() {
   const [product, setProduct] = useState<"shirt" | "pant">("shirt");
@@ -43,8 +59,7 @@ export function VariantCard() {
   const [size, setSize] = useState(2);
 
   const p = PRODUCTS[product];
-  const isShirt = product === "shirt";
-  const [colourName, hex, stock] = p.colours[colour];
+  const [colourName, , stock] = p.colours[colour];
   const left = stock[size];
 
   const pickProduct = (next: "shirt" | "pant") => {
@@ -79,24 +94,23 @@ export function VariantCard() {
       <div className="v vc" style={{ boxShadow: "0 14px 32px rgba(12,28,52,.14)" }}>
         <div className="pic">
           {/* all photos stay loaded so switching colour is instant */}
-          {PHOTOS.map(([src, alt], i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={src} className="ph" src={src} alt={alt} hidden={!isShirt || i !== colour} />
-          ))}
-          <div hidden={isShirt} style={{ display: "grid", placeItems: "center", height: "100%", padding: "22px" }}>
-            <svg role="img" aria-label="Pant in the chosen colour" viewBox="0 0 200 200" style={{ width: "100%", maxWidth: "230px" }}>
-              <path d="M60 14H140L156 188H112L100 78L88 188H44Z" fill={isShirt ? "#24406b" : hex} stroke="#14233a" strokeOpacity=".25" strokeWidth="1.500"></path>
-              <path d="M100 14H140L156 188H112L100 78Z" fill="#0b1524" fillOpacity=".14"></path>
-              <path d="M59 26H141L140 14H60Z" fill="#0b1524" fillOpacity=".22"></path>
-              <path d="M100 26V62M66 28Q66 46 57 50M134 28Q134 46 143 50" fill="none" stroke="#fff" strokeOpacity=".6" strokeWidth="2"></path>
-            </svg>
-          </div>
+          {(["shirt", "pant"] as const).map((k) =>
+            PHOTOS[k].map(([src, alt], i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={src} className="ph" src={src} alt={alt} hidden={k !== product || i !== colour} />
+            )),
+          )}
         </div>
 
         <div style={{ padding: "22px" }}>
-          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "2px 16px", fontSize: "21px", fontWeight: "700" }}>
-            <span>{p.title}</span>
-            <span>{p.price}</span>
+          {/* both titles share one cell, so switching product never changes the height */}
+          <div className="same">
+            {(["shirt", "pant"] as const).map((k) => (
+              <div key={k} className={k === product ? undefined : "gh"} aria-hidden={k !== product} style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "2px 16px", fontSize: "21px", fontWeight: "700" }}>
+                <span>{PRODUCTS[k].title}</span>
+                <span>{PRODUCTS[k].price}</span>
+              </div>
+            ))}
           </div>
           <div style={{ margin: "14px 0 6px", color: "#546177" }}>
             Colour: <b style={{ color: "#14233a" }}>{colourName}</b>
@@ -125,17 +139,17 @@ export function VariantCard() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => setSize(i)}
-                  style={{ minHeight: "62px", padding: "6px 4px", borderRadius: "10px", border: `2px solid ${on ? "#3772b8" : "#d5dde7"}`, background: on ? "#e6eff9" : "#fff", color: "#14233a", font: "inherit", lineHeight: "1.3", cursor: "pointer" }}
+                  style={{ minHeight: "62px", padding: "6px 0", borderRadius: "10px", border: `2px solid ${on ? "#3772b8" : "#d5dde7"}`, background: on ? "#e6eff9" : "#fff", color: "#14233a", font: "inherit", lineHeight: "1.3", cursor: "pointer" }}
                 >
                   <b style={{ display: "block", fontSize: "18px" }}>{s}</b>
-                  <span style={{ fontSize: "14px", color: stock[i] ? "#546177" : "#b3243b" }}>{stock[i] ? `${stock[i]} left` : "Out"}</span>
+                  <span style={{ fontSize: "14px", whiteSpace: "nowrap", color: stock[i] ? "#546177" : "#b3243b" }}>{stock[i] ? `${stock[i]} left` : "Out"}</span>
                 </button>
               );
             })}
           </div>
-          <div style={{ marginTop: "16px", fontWeight: "600", color: left ? "#0c6847" : "#b3243b" }}>
-            {colourName}, {p.sizes[size]}
-            {left ? `: ${left} in stock` : " is out of stock"}
+          <div className="same" style={{ marginTop: "16px", fontWeight: "600", color: left ? "#0c6847" : "#b3243b" }}>
+            <span>{statusText(colourName, p.sizes[size], left)}</span>
+            <span className="gh" aria-hidden="true">{LONGEST_STATUS}</span>
           </div>
         </div>
       </div>
