@@ -18,7 +18,7 @@ export const FALLBACK_PLANS: PlanItem[] = [
     code: "basic",
     price: 200,
     description: "Everyday sales and stock tools for small and new shops.",
-    features: ["POS sales and receipt printing", "Order and delivery tracking", "Product and stock management", "Daily and yearly profit reports", "Customer and supplier ledger"],
+    features: ["POS sales and receipt printing", "Product and stock management", "Daily and yearly profit reports", "Customer and supplier ledger"],
   },
   {
     name: "Standard",
